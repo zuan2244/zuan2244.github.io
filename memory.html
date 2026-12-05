@@ -55,7 +55,7 @@
     <a href="index.html" class="btn">← 返回首页</a>
 
     <script>
-        const emojis = ['🚀', '👾', '🎮', '🧠', '🔥', '💎', '🍕', '🎧'];
+        const emojis = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
         // 复制一遍数组，变成 16 张牌并打乱顺序
         let cards = [...emojis, ...emojis].sort(() => 0.5 - Math.random());
         
@@ -75,7 +75,7 @@
                 card.dataset.emoji = emoji;
                 card.innerHTML = `
                     <div class="card-inner">
-                        <div class="card-front">❓</div>
+                        <div class="card-front">？</div>
                         <div class="card-back">${emoji}</div>
                     </div>
                 `;
