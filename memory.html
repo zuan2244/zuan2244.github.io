@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>记忆翻牌</title>
+    <style>
+        body {
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f2027, #203a43);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+            font-family: sans-serif; color: white;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        h1 { margin-top: 30px; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        
+        /* 游戏网格 */
+        .game-board {
+            display: grid; grid-template-columns: repeat(4, 100px); gap: 15px; margin-top: 20px;
+        }
+
+        /* 卡片容器，用于 3D 翻转 */
+        .card {
+            width: 100px; height: 100px; perspective: 1000px; cursor: pointer;
+        }
+        .card-inner {
+            width: 100%; height: 100%; position: relative; transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        /* 翻牌状态 */
+        .card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
+
+        /* 卡片正反面 */
+        .card-front, .card-back {
+            width: 100%; height: 100%; position: absolute; backface-visibility: hidden;
+            border-radius: 15px; display: flex; justify-content: center; align-items: center;
+            font-size: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        /* 背面（未翻开时） */
+        .card-front { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
+        /* 正面（翻开后的图案） */
+        .card-back { background: rgba(255, 255, 255, 0.9); transform: rotateY(180deg); }
+
+        .btn {
+            margin-top: 30px; padding: 10px 25px; border-radius: 10px; text-decoration: none;
+            background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5);
+            transition: 0.3s;
+        }
+        .btn:hover { background: white; color: #1e3c72; }
+    </style>
+</head>
+<body>
+    <h1>记忆翻牌</h1>
+    <div class="game-board" id="board"></div>
+    <a href="index.html" class="btn">← 返回首页</a>
+
+    <script>
+        const emojis = ['🚀', '👾', '🎮', '🧠', '🔥', '💎', '🍕', '🎧'];
+        // 复制一遍数组，变成 16 张牌并打乱顺序
+        let cards = [...emojis, ...emojis].sort(() => 0.5 - Math.random());
+        
+        let hasFlippedCard = false;
+        let lockBoard = false;
+        let firstCard, secondCard;
+        let matchedPairs = 0;
+
+        const board = document.getElementById('board');
+
+        // 生成卡片
+        function initGame() {
+            board.innerHTML = '';
+            cards.forEach((emoji) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">❓</div>
+                        <div class="card-back">${emoji}</div>
+                    </div>
+                `;
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flipped');
+
+            if (!hasFlippedCard) {
+                // 第一张牌
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+
+            // 第二张牌
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            firstCard.classList.add('matched');
+            secondCard.classList.add('matched');
+            matchedPairs++;
+            resetBoard();
+            if (matchedPairs === 8) {
+                setTimeout(() => alert('太强了！你全翻出来了！'), 500);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+        secondCard.classList.remove('flipped');
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+
+        initGame();
+    </script>
+</body>
+</html>
