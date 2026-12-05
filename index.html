@@ -1,20 +1,82 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>我的主页</title>
+    <meta charset="UTF-8">
+    <title>极客空间</title>
     <style>
-        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; font-family: sans-serif; padding-top: 100px; height: 100vh; margin: 0; }
-        h1 { font-size: 3em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        p { font-size: 1.2em; opacity: 0.8; }
-        .box { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; display: inline-block; backdrop-filter: blur(10px); }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050505;
+            color: #0ff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* 动态星空背景 */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: twinkle 4s infinite alternate;
+            z-index: -1;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.95); }
+            100% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 40px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        /* 霓虹灯呼吸文字 */
+        h1 {
+            font-size: 4em;
+            margin: 0 0 20px 0;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff;
+            animation: pulse 1.5s infinite alternate;
+            letter-spacing: 5px;
+        }
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; }
+            100% { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff; }
+        }
+        /* 打字机效果 */
+        p {
+            color: #fff;
+            font-size: 1.2em;
+            margin-top: 20px;
+            border-right: 2px solid #0ff;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #0ff; }
+        }
     </style>
 </head>
 <body>
-    <div class="box">
-        <h1>你好，世界！</h1>
-        <p>这里是 zuan2244 的专属空间。</p>
-        <p>我正在学习编程，未来我会改变世界。</p>
+    <div class="stars"></div>
+    <div class="container">
+        <h1>ACCESS GRANTED</h1>
+        <p>欢迎来到 zuan2244 的专属空间。</p>
+        <p>系统已连接，未来由我来改变。</p>
     </div>
 </body>
 </html>
