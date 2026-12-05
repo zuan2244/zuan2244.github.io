@@ -2,81 +2,65 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>极客空间</title>
+    <title>zzz</title>
     <style>
         body {
             margin: 0;
             padding: 0;
-            background: #050505;
-            color: #0ff;
-            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* 动态极光背景 */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
         }
-        /* 动态星空背景 */
-        .stars {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, #fff 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: twinkle 4s infinite alternate;
-            z-index: -1;
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
-        @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(0.95); }
-            100% { opacity: 0.8; transform: scale(1.05); }
-        }
-        .container {
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 50px 60px;
+            border-radius: 20px;
             text-align: center;
-            z-index: 1;
-            padding: 40px;
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            transition: transform 0.3s ease;
         }
-        /* 霓虹灯呼吸文字 */
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
         h1 {
-            font-size: 4em;
-            margin: 0 0 20px 0;
-            text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 40px #0ff;
-            animation: pulse 1.5s infinite alternate;
-            letter-spacing: 5px;
+            color: #ffffff;
+            font-size: 2.5em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        @keyframes pulse {
-            0% { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; }
-            100% { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff; }
-        }
-        /* 打字机效果 */
+
         p {
-            color: #fff;
-            font-size: 1.2em;
-            margin-top: 20px;
-            border-right: 2px solid #0ff;
-            white-space: nowrap;
-            overflow: hidden;
-            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
-        }
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: #0ff; }
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 10px 0;
         }
     </style>
 </head>
 <body>
-    <div class="stars"></div>
-    <div class="container">
-        <h1>ACCESS GRANTED</h1>
-        <p>欢迎来到 zuan2244 的专属空间。</p>
-        <p>系统已连接，未来由我来改变。</p>
+    <div class="card">
+        <h1>这里zuan2244</h1>
+        <p>^-^欢迎回来</p>
+        <p>保持热爱，奔赴山海</p>
     </div>
 </body>
 </html>
