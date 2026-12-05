@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>关于我 - zuan2244</title>
+    <style>
+        /* 这里用了和首页一样的极光背景和卡片样式 */
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            font-family: sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%; animation: gradientBG 10s ease infinite;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .card {
+            background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3); padding: 50px 60px;
+            border-radius: 20px; text-align: center; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        }
+        h1 { color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        p { color: rgba(255, 255, 255, 0.9); line-height: 1.6; }
+        
+        /* 这是一个按钮的样式 */
+        .btn {
+            display: inline-block; margin-top: 25px; padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none;
+            border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: 0.3s; font-weight: bold;
+        }
+        /* 鼠标放上去，按钮会变亮 */
+        .btn:hover { background: rgba(255, 255, 255, 0.5); transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>关于我</h1>
+        <p>你好！我是 zuan2244。</p>
+        <p>这是我用 GitHub 搭建的第二个页面。</p>
+        <p>我的秘密基地</p>
+        
+        <!-- 这里就是返回首页的传送门 -->
+        <a href="index.html" class="btn">← 返回首页</a>
+    </div>
+</body>
+</html>
